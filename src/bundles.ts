@@ -1,4 +1,6 @@
-{
+import { Bundle } from "./types/types";
+
+const bundles = {
     "Spring Foraging Bundle": {
         "items": [
             {
@@ -1204,4 +1206,6 @@
         "needed": 5,
         "id": "e05384eccbcef"
     }
-}
+} satisfies Record<string, Bundle>;
+
+export default bundles;

@@ -1,10 +1,19 @@
-function FilterRadio({ filter, selectedFilter, setSelectedFilter }) {
+import { FilterValue } from "../filterValues";
+import { Season } from "../types/types";
+
+type FilterRadioProps = {
+    filter: FilterValue;
+    selectedFilter: Season | "";
+    setSelectedFilter: React.Dispatch<React.SetStateAction<Season|"">>;
+};
+
+function FilterRadio({ filter, selectedFilter, setSelectedFilter }: FilterRadioProps) {
     function changeHandler() {
         setSelectedFilter(filter.id);
     }
-    function clickHandler(evt) {
+    function clickHandler(evt: React.MouseEvent<HTMLInputElement>) {
         if (filter.id === selectedFilter) {
-            evt.target.checked = false;
+            (evt.target as HTMLInputElement).checked = false;
             setSelectedFilter("");
         }
     }

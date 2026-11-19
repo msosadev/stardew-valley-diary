@@ -2,7 +2,7 @@
 
 import { render, screen } from '@testing-library/react';
 import '@testing-library/jest-dom/vitest';
-import bundles from './bundles.json';
+import bundles from './bundles';
 import App from './App';
 import { afterEach, beforeEach, expect, test } from 'vitest';
 
