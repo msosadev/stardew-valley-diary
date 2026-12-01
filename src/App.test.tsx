@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 
-import { render, screen } from '@testing-library/react';
+import { fireEvent, render, screen } from '@testing-library/react';
 import '@testing-library/jest-dom/vitest';
 import bundles from './bundles';
 import App from './App';
@@ -24,4 +24,12 @@ test('renders the Stardew Valley bundle logger', () => {
   expect(
     screen.getByRole('heading', { name: Object.keys(bundles)[0] })
   ).toBeInTheDocument();
+});
+
+test('shows year-round items when a season filter is selected', () => {
+  const yearRoundItemLabel = bundles['Construction Bundle'].items[0].label;
+  render(<App />);
+  fireEvent.click(screen.getByRole('radio', { name: /Spring/ }));
+
+  expect(screen.getAllByText(yearRoundItemLabel).length).toBeGreaterThan(0);
 });

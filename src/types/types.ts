@@ -1,10 +1,11 @@
-export type Season = 'spring' | 'summer' | 'fall' | 'winter' | 'All Seasons';
+export type Season = 'spring' | 'summer' | 'fall' | 'winter';
+export type ItemSeason = Season | 'All Seasons';
 
 export type BundleItem = {
     id: string;
     label: string;
     img: string;
-    seasons: Season[];
+    seasons: ItemSeason[];
 }
 
 export type Bundle = {

@@ -4,13 +4,36 @@ import bundles from './bundles'
 import filterValues from './filterValues'
 import FilterRadio from './components/FilterRadio';
 import Bundle from './components/Bundle';
-import { Season } from './types/types';
+import type { Season } from './types/types';
+
+type SelectedGlobalItems = Record<string, string[]>;
+
+const localStorageItemsKey = "stardewLoggerSaveState";
+
+function getStartupGlobalItems(): SelectedGlobalItems {
+  const savedItems = localStorage.getItem(localStorageItemsKey);
+  if (savedItems === null) return {};
+
+  const parsedItems: unknown = JSON.parse(savedItems);
+  if (typeof parsedItems !== 'object' || parsedItems === null || Array.isArray(parsedItems)) {
+    throw new Error('Saved bundle progress must be an object.');
+  }
+
+  const startupItems: SelectedGlobalItems = {};
+  for (const [bundleId, itemIds] of Object.entries(parsedItems)) {
+    if (!Array.isArray(itemIds) || !itemIds.every(itemId => typeof itemId === 'string')) {
+      throw new Error(`Saved progress for bundle "${bundleId}" must be an array of item IDs.`);
+    }
+    startupItems[bundleId] = itemIds;
+  }
+
+  return startupItems;
+}
 
 function App() {
   const [selectedFilter, setSelectedFilter] = useState<Season | "">("");
-  const localStorageItemsKey = "stardewLoggerSaveState";
-  const startupGlobalItems = JSON.parse(localStorage.getItem(localStorageItemsKey) || "{}");
-  const [selectedGlobalItems, setSelectedGlobalItems] = useState(startupGlobalItems);
+  const [startupGlobalItems] = useState(getStartupGlobalItems);
+  const [selectedGlobalItems, setSelectedGlobalItems] = useState<SelectedGlobalItems>(startupGlobalItems);
 
   useEffect(() => {
     localStorage.setItem(localStorageItemsKey, JSON.stringify(selectedGlobalItems));
@@ -24,11 +47,9 @@ function App() {
       </div>
       <h2>{selectedFilter === "" ? "All Seasons" : selectedFilter}</h2>
       <div className="bundles-wrapper">
-        {(Object.keys(bundles) as Array<keyof typeof bundles>).map((bundleKey, bundleIndex) => {
-          return (
-            <Bundle startupGlobalItems={startupGlobalItems} key={bundles[bundleKey].id} bundleIndex={bundleIndex} bundleKey={bundleKey} selectedFilter={selectedFilter} setSelectedGlobalItems={setSelectedGlobalItems} />
-          )
-        })}
+        {(Object.keys(bundles) as Array<keyof typeof bundles>).map(bundleKey => (
+          <Bundle startupGlobalItems={startupGlobalItems} key={bundles[bundleKey].id} bundleKey={bundleKey} selectedFilter={selectedFilter} setSelectedGlobalItems={setSelectedGlobalItems} />
+        ))}
       </div>
     </div>
   );

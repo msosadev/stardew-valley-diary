@@ -1,6 +1,6 @@
-import { Bundle, BundleItem } from "../types/types";
+import type { ChangeEvent, Dispatch, SetStateAction } from 'react';
+import type { BundleItem } from "../types/types";
 import ItemImg from "./ItemImg";
-import type { Dispatch, SetStateAction } from 'react';
 
 type ItemCheckboxProps = {
     item: BundleItem;
@@ -8,23 +8,21 @@ type ItemCheckboxProps = {
     setItemsUsed: Dispatch<SetStateAction<string[]>>;
     itemsLeft: number;
     id: string;
-    bundle: Bundle;
-    itemIndex: number;
 }
 
-function ItemCheckbox(props: ItemCheckboxProps) {
-    let checked = props.itemsUsed.includes(props.item.id);
+function ItemCheckbox({ item, itemsUsed, setItemsUsed, itemsLeft, id }: ItemCheckboxProps) {
+    const checked = itemsUsed.includes(item.id);
 
-    function changeHandler(evt: React.ChangeEvent<HTMLInputElement>) {
+    function changeHandler(evt: ChangeEvent<HTMLInputElement>) {
         if (evt.target.checked) {
-            props.setItemsUsed((prev: string[]) => [...prev, props.item.id]);
+            setItemsUsed(prev => [...prev, item.id]);
         } else {
-            props.setItemsUsed((prev: string[]) => prev.filter(itemId => itemId !== props.item.id));
+            setItemsUsed(prev => prev.filter(itemId => itemId !== item.id));
         }
     }
 
     return (
-        <label className="item-checkbox" htmlFor={props.id}><ItemImg item={props.item} /> <input checked={checked} disabled={props.itemsLeft === 0 && !checked ? true : false} onChange={changeHandler} type="checkbox" name={props.id} id={props.id}></input> {props.item.label}</label>
+        <label className="item-checkbox" htmlFor={id}><ItemImg item={item} /> <input checked={checked} disabled={itemsLeft === 0 && !checked} onChange={changeHandler} type="checkbox" name={id} id={id}></input> {item.label}</label>
     )
 }
 

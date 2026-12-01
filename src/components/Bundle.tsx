@@ -1,21 +1,22 @@
 import { useEffect, useState } from 'react';
 import type { Dispatch, SetStateAction } from 'react';
 import bundles from '../bundles';
+import type { Season } from '../types/types';
 import BundleSlot from './BundleSlot';
 import ItemCheckbox from './ItemCheckbox';
 
 type BundleProps = {
     startupGlobalItems: Record<string, string[]>;
-    bundleIndex: number;
     bundleKey: keyof typeof bundles;
-    selectedFilter: string;
+    selectedFilter: Season | "";
     setSelectedGlobalItems: Dispatch<SetStateAction<Record<string, string[]>>>;
 };
 
 function Bundle({ startupGlobalItems, bundleKey, selectedFilter, setSelectedGlobalItems }: BundleProps) {
     const bundle = bundles[bundleKey];
-    const filteredItems = bundle.items.filter(item => item.seasons.some(season => season === selectedFilter));
-    let outputItems = selectedFilter === "" ? bundle.items : filteredItems;
+    const outputItems = selectedFilter === ""
+        ? bundle.items
+        : bundle.items.filter(item => item.seasons.some(season => season === selectedFilter || season === 'All Seasons'));
     const [itemsUsed, setItemsUsed] = useState(startupGlobalItems[bundle.id] ?? []);
     const itemsLeft = bundle.needed - itemsUsed.length;
     const itemIds = bundle.items.map(item => item.id);
@@ -46,9 +47,9 @@ function Bundle({ startupGlobalItems, bundleKey, selectedFilter, setSelectedGlob
                     </div>
                     <div className="item-container">
                         {outputItems
-                            .map((item, index) => {
+                            .map(item => {
                                 return (
-                                    <ItemCheckbox key={item.id} bundle={bundle} itemIndex={index} id={`checkbox-${item.id}`} item={item} itemsLeft={itemsLeft} itemsUsed={itemsUsed} setItemsUsed={setItemsUsed} />
+                                    <ItemCheckbox key={item.id} id={`checkbox-${item.id}`} item={item} itemsLeft={itemsLeft} itemsUsed={itemsUsed} setItemsUsed={setItemsUsed} />
                                 )
                             })}
                     </div>
