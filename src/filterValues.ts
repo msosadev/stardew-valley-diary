@@ -1,4 +1,12 @@
-[
+import { Season } from "./types/types";
+
+export type FilterValue = {
+    label: string;
+    img: string;
+    id: Season;
+}
+
+const filterValues: FilterValue[] = [
     {
         "label": "Spring",
         "img": "https://stardewvalleywiki.com/mediawiki/images/thumb/9/9c/Spring.png/24px-Spring.png",
@@ -20,3 +28,5 @@
         "id": "winter"
     }
 ]
+
+export default filterValues;
