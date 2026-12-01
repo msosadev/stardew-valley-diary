@@ -47,8 +47,8 @@ function App() {
       </div>
       <h2>{selectedFilter === "" ? "All Seasons" : selectedFilter}</h2>
       <div className="bundles-wrapper">
-        {(Object.keys(bundles) as Array<keyof typeof bundles>).map(bundleKey => (
-          <Bundle startupGlobalItems={startupGlobalItems} key={bundles[bundleKey].id} bundleKey={bundleKey} selectedFilter={selectedFilter} setSelectedGlobalItems={setSelectedGlobalItems} />
+        {bundles.map(bundle => (
+          <Bundle bundle={bundle} startupGlobalItems={startupGlobalItems} key={bundle.id} selectedFilter={selectedFilter} setSelectedGlobalItems={setSelectedGlobalItems} />
         ))}
       </div>
     </div>

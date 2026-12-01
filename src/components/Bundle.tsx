@@ -1,22 +1,20 @@
 import { useEffect, useState } from 'react';
 import type { Dispatch, SetStateAction } from 'react';
-import bundles from '../bundles';
-import type { Season } from '../types/types';
+import type { Bundle, BundleItem, Season } from '../types/types';
 import BundleSlot from './BundleSlot';
 import ItemCheckbox from './ItemCheckbox';
 
 type BundleProps = {
     startupGlobalItems: Record<string, string[]>;
-    bundleKey: keyof typeof bundles;
     selectedFilter: Season | "";
+    bundle: Bundle;
     setSelectedGlobalItems: Dispatch<SetStateAction<Record<string, string[]>>>;
 };
 
-function Bundle({ startupGlobalItems, bundleKey, selectedFilter, setSelectedGlobalItems }: BundleProps) {
-    const bundle = bundles[bundleKey];
+function Bundle({ bundle, startupGlobalItems, selectedFilter, setSelectedGlobalItems }: BundleProps) {
     const outputItems = selectedFilter === ""
         ? bundle.items
-        : bundle.items.filter(item => item.seasons.some(season => season === selectedFilter || season === 'All Seasons'));
+        : bundle.items.filter((item: BundleItem) => item.seasons.some(season => season === selectedFilter || season === 'All Seasons'));
     const [itemsUsed, setItemsUsed] = useState(startupGlobalItems[bundle.id] ?? []);
     const itemsLeft = bundle.needed - itemsUsed.length;
     const itemIds = bundle.items.map(item => item.id);
@@ -33,7 +31,7 @@ function Bundle({ startupGlobalItems, bundleKey, selectedFilter, setSelectedGlob
     if (outputItems.length > 0 || selectedFilter === "") {
         return (
             <div className="bundle">
-                <h3>{bundleKey}</h3>
+                <h3>{bundle.name}</h3>
                 <p>Left: {itemsLeft}</p>
                 <div className='bundle-content'>
                     <div className='slots-wrapper'>

@@ -1,7 +1,8 @@
 import { Bundle } from "./types/types";
 
-const bundles = {
-    "Spring Foraging Bundle": {
+const bundles: Bundle[] = [
+    {
+        "name": "Spring Foraging Bundle",
         "items": [
             {
                 "label": "Wild Horseradish",
@@ -39,7 +40,8 @@ const bundles = {
         "needed": 4,
         "id": "3fd57e21fcd4"
     },
-    "Summer Foraging Bundle": {
+    {
+        "name": "Summer Foraging Bundle",
         "items": [
             {
                 "label": "Grape",
@@ -69,7 +71,8 @@ const bundles = {
         "needed": 3,
         "id": "756683ed95a1b"
     },
-    "Fall Foraging Bundle": {
+    {
+        "name": "Fall Foraging Bundle",
         "items": [
             {
                 "label": "Common Mushroom",
@@ -107,7 +110,8 @@ const bundles = {
         "needed": 4,
         "id": "03cad2116e0b5"
     },
-    "Winter Foraging Bundle": {
+    {
+        "name": "Winter Foraging Bundle",
         "items": [
             {
                 "label": "Winter Root",
@@ -145,7 +149,8 @@ const bundles = {
         "needed": 4,
         "id": "075591526f9b8"
     },
-    "Construction Bundle": {
+    {
+        "name": "Construction Bundle",
         "items": [
             {
                 "label": "Wood (99)",
@@ -183,7 +188,8 @@ const bundles = {
         "needed": 4,
         "id": "37a6f9f12ed15"
     },
-    "Exotic Foraging Bundle": {
+    {
+        "name": "Exotic Foraging Bundle",
         "items": [
             {
                 "label": "Coconut",
@@ -262,7 +268,8 @@ const bundles = {
         "needed": 5,
         "id": "888d344752d38"
     },
-    "Spring Crops Bundle": {
+    {
+        "name": "Spring Crops Bundle",
         "items": [
             {
                 "label": "Parsnip",
@@ -300,7 +307,8 @@ const bundles = {
         "needed": 4,
         "id": "1f5d5383f18c1"
     },
-    "Summer Crops Bundle": {
+    {
+        "name": "Summer Crops Bundle",
         "items": [
             {
                 "label": "Tomato",
@@ -338,7 +346,8 @@ const bundles = {
         "needed": 4,
         "id": "55683948c7532"
     },
-    "Fall Crops Bundle": {
+    {
+        "name": "Fall Crops Bundle",
         "items": [
             {
                 "label": "Corn",
@@ -377,7 +386,8 @@ const bundles = {
         "needed": 4,
         "id": "fd9be4d6dac1"
     },
-    "Quality Crops Bundle": {
+    {
+        "name": "Quality Crops Bundle",
         "items": [
             {
                 "label": "Parsnip (5)",
@@ -424,7 +434,8 @@ const bundles = {
         "needed": 3,
         "id": "c7e708bd19edb"
     },
-    "Animal Bundle": {
+    {
+        "name": "Animal Bundle",
         "items": [
             {
                 "label": "Large Milk",
@@ -478,7 +489,8 @@ const bundles = {
         "needed": 5,
         "id": "784b65e128adc"
     },
-    "Artisan Bundle": {
+    {
+        "name": "Artisan Bundle",
         "items": [
             {
                 "label": "Truffle Oil",
@@ -581,7 +593,8 @@ const bundles = {
         "needed": 6,
         "id": "2be6741e3cba5"
     },
-    "River Fish Bundle": {
+    {
+        "name": "River Fish Bundle",
         "items": [
             {
                 "label": "Sunfish",
@@ -623,7 +636,8 @@ const bundles = {
         "needed": 4,
         "id": "f2701e239f611"
     },
-    "Lake Fish Bundle": {
+    {
+        "name": "Lake Fish Bundle",
         "items": [
             {
                 "label": "Largemouth Bass",
@@ -662,7 +676,8 @@ const bundles = {
         "needed": 4,
         "id": "54ee370e87795"
     },
-    "Ocean Fish Bundle": {
+    {
+        "name": "Ocean Fish Bundle",
         "items": [
             {
                 "label": "Sardine",
@@ -705,7 +720,8 @@ const bundles = {
         "needed": 4,
         "id": "00a30db853ad1"
     },
-    "Night Fishing Bundle": {
+    {
+        "name": "Night Fishing Bundle",
         "items": [
             {
                 "label": "Walleye",
@@ -737,7 +753,8 @@ const bundles = {
         "needed": 3,
         "id": "488e3dfd77646"
     },
-    "Crab Pot Bundle": {
+    {
+        "name": "Crab Pot Bundle",
         "items": [
             {
                 "label": "Lobster",
@@ -823,7 +840,8 @@ const bundles = {
         "needed": 5,
         "id": "453b6f3414832"
     },
-    "Specialty Fish Bundle": {
+    {
+        "name": "Specialty Fish Bundle",
         "items": [
             {
                 "label": "Pufferfish",
@@ -861,7 +879,8 @@ const bundles = {
         "needed": 4,
         "id": "a5bf7480250aa"
     },
-    "Blacksmith's Bundle": {
+    {
+        "name": "Blacksmith's Bundle",
         "items": [
             {
                 "label": "Copper Bar",
@@ -891,7 +910,8 @@ const bundles = {
         "needed": 3,
         "id": "60a0f69a3e964"
     },
-    "Geologist's Bundle": {
+    {
+        "name": "Geologist's Bundle",
         "items": [
             {
                 "label": "Quartz",
@@ -929,7 +949,8 @@ const bundles = {
         "needed": 4,
         "id": "2306e8436380a"
     },
-    "Adventurer's Bundle": {
+    {
+        "name": "Adventurer's Bundle",
         "items": [
             {
                 "label": "Slime",
@@ -967,7 +988,8 @@ const bundles = {
         "needed": 2,
         "id": "164e61bd4e99e"
     },
-    "Chef's Bundle": {
+    {
+        "name": "Chef's Bundle",
         "items": [
             {
                 "label": "Maple Syrup",
@@ -1021,7 +1043,8 @@ const bundles = {
         "needed": 6,
         "id": "2961a353bfee"
     },
-    "Dye Bundle": {
+    {
+        "name": "Dye Bundle",
         "items": [
             {
                 "label": "Red Mushroom",
@@ -1077,7 +1100,8 @@ const bundles = {
         "needed": 6,
         "id": "ec4d288e4fd95"
     },
-    "Field Research Bundle": {
+    {
+        "name": "Field Research Bundle",
         "items": [
             {
                 "label": "Purple Mushroom",
@@ -1115,7 +1139,8 @@ const bundles = {
         "needed": 4,
         "id": "d523ae3f9f65d"
     },
-    "Fodder Bundle": {
+    {
+        "name": "Fodder Bundle",
         "items": [
             {
                 "label": "Wheat",
@@ -1146,7 +1171,8 @@ const bundles = {
         "needed": 3,
         "id": "5fe63de2c4643"
     },
-    "Enchanter's Bundle": {
+    {
+        "name": "Enchanter's Bundle",
         "items": [
             {
                 "label": "Oak Resin",
@@ -1184,7 +1210,8 @@ const bundles = {
         "needed": 4,
         "id": "b0ad53929a115"
     },
-    "The Missing Bundle": {
+    {
+        "name": "The Missing Bundle",
         "items": [
             {
                 "label": "Dinosaur Mayonnaise",
@@ -1206,6 +1233,6 @@ const bundles = {
         "needed": 5,
         "id": "e05384eccbcef"
     }
-} satisfies Record<string, Bundle>;
+];
 
 export default bundles;

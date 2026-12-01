@@ -22,12 +22,14 @@ test('renders the Stardew Valley bundle logger', () => {
   ).toBeInTheDocument();
   expect(screen.getByRole('heading', { name: 'All Seasons' })).toBeInTheDocument();
   expect(
-    screen.getByRole('heading', { name: Object.keys(bundles)[0] })
+    screen.getByRole('heading', { name: bundles[0].name })
   ).toBeInTheDocument();
 });
 
 test('shows year-round items when a season filter is selected', () => {
-  const yearRoundItemLabel = bundles['Construction Bundle'].items[0].label;
+  const constructionBundle = bundles.find(bundle => bundle.name === 'Construction Bundle');
+  if (!constructionBundle) throw new Error('Construction Bundle not found');
+  const yearRoundItemLabel = constructionBundle.items[0].label;
   render(<App />);
   fireEvent.click(screen.getByRole('radio', { name: /Spring/ }));
 

@@ -9,6 +9,7 @@ export type BundleItem = {
 }
 
 export type Bundle = {
+    name: string;
     id: string;
     needed: number;
     items: BundleItem[];
