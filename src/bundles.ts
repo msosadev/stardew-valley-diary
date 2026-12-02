@@ -421,14 +421,6 @@ const bundles: Bundle[] = [
                     "fall"
                 ],
                 "id": "5804262e25f88"
-            },
-            {
-                "label": "Star icon (5)",
-                "img": "https://stardewvalleywiki.com/mediawiki/images/thumb/4/47/Gold_Quality_Icon.png/24px-Gold_Quality_Icon.png",
-                "seasons": [
-                    "All Seasons"
-                ],
-                "id": "d0db51742d81c"
             }
         ],
         "needed": 3,

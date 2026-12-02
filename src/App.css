@@ -46,3 +46,17 @@ h3,p {
     align-items: center;
     justify-content: center;
 }
+
+.item-img-container {
+    position: relative;
+}
+
+.item-img-wrapper {
+    width: 24px;
+    height: 24px;
+}
+
+.item-img-star {
+    position: absolute;
+    inset: 0;
+}
