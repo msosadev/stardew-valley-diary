@@ -7,7 +7,7 @@ type BundleSlotProps = {
 
 function BundleSlot({ item }: BundleSlotProps) {
     return (
-        <div className='bundle-slot'>{item !== undefined ? <ItemImg item={item} /> : ""}</div>
+        <div className='bundle-slot'>{item !== undefined ? <ItemImg item={item} isStarred={item.isStarred} /> : ""}</div>
     );
 }
 

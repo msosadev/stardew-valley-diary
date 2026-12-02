@@ -6,6 +6,7 @@ export type BundleItem = {
     label: string;
     img: string;
     seasons: ItemSeason[];
+    isStarred?: boolean;
 }
 
 export type Bundle = {

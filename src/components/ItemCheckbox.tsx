@@ -23,7 +23,7 @@ function ItemCheckbox({ item, itemsUsed, setItemsUsed, itemsLeft, id }: ItemChec
 
     return (
         <label className="item-checkbox" htmlFor={id}>
-            <ItemImg item={item} />
+            <ItemImg item={item} isStarred={item.isStarred} />
             <input checked={checked} disabled={itemsLeft === 0 && !checked} onChange={changeHandler} type="checkbox" name={id} id={id} />
             {item.label}
         </label>

@@ -395,6 +395,7 @@ const bundles: Bundle[] = [
                 "seasons": [
                     "spring"
                 ],
+                "isStarred": true,
                 "id": "28450b48e0ae1"
             },
             {
@@ -403,6 +404,7 @@ const bundles: Bundle[] = [
                 "seasons": [
                     "summer"
                 ],
+                "isStarred": true,
                 "id": "7ddf7f24fa161"
             },
             {
@@ -411,6 +413,7 @@ const bundles: Bundle[] = [
                 "seasons": [
                     "fall"
                 ],
+                "isStarred": true,
                 "id": "32c982cea7b8e"
             },
             {
@@ -420,6 +423,7 @@ const bundles: Bundle[] = [
                     "summer",
                     "fall"
                 ],
+                "isStarred": true,
                 "id": "5804262e25f88"
             }
         ],

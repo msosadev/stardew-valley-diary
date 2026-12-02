@@ -35,3 +35,12 @@ test('shows year-round items when a season filter is selected', () => {
 
   expect(screen.getAllByText(yearRoundItemLabel).length).toBeGreaterThan(0);
 });
+
+test('marks gold-quality items in the Quality Crops Bundle', () => {
+  const qualityCropsBundle = bundles.find(bundle => bundle.name === 'Quality Crops Bundle');
+  if (!qualityCropsBundle) throw new Error('Quality Crops Bundle not found');
+  expect(qualityCropsBundle.items.filter(item => item.isStarred)).toHaveLength(4);
+
+  const { container } = render(<App />);
+  expect(container.querySelectorAll('.item-img-star')).toHaveLength(4);
+});
