@@ -2,12 +2,12 @@ import { BundleItem } from "../types/types";
 
 type ItemImgProps = {
     item: BundleItem
-    isStarred?: boolean;
 }
 
 const STAR_IMG_SRC = "/images/24px-Gold_Quality_Icon.png";
 
-function ItemImg({ item, isStarred = false }: ItemImgProps) {
+function ItemImg({ item }: ItemImgProps) {
+    const isStarred: boolean = item.isStarred ?? false;
 
     return (
         <div className="item-img-container">
